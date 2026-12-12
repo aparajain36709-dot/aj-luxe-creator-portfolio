@@ -9,6 +9,9 @@ import skinPhoto from "@/assets/skin1.jpeg";
 import cafeSkinPhoto from "@/assets/cafe and skin.jpeg";
 import skinMakeupVideo from "@/assets/skinandmakeup.mp4";
 import makeupVideo from "@/assets/makeup.mp4";
+import travelPhoto from "@/assets/travel.jpeg";
+import skinMakeupPhoto from "@/assets/skin and makeup.jpeg";
+import makeupSkinVideo from "@/assets/makeup and skin.mp4";
 
 export const contactEmail = "aj49.ugc@gmail.com";
 export const instagramUrl = "https://www.instagram.com/aparaj.ugc?cnvx=MWExYXA0ZGMwaHd3Zg==";
@@ -18,7 +21,7 @@ export const portfolioFilters = [
   "All",
   "Skincare & Makeup",
   "Aesthetic Cafes",
-  "Lux Lifestyle",
+  "Lux Lifestyle & Travel",
 ] as const;
 
 export type PortfolioFilter = (typeof portfolioFilters)[number];
@@ -27,7 +30,7 @@ export type PortfolioCategory = Exclude<PortfolioFilter, "All">;
 type SharedProject = {
   id: string;
   title: string;
-  category: PortfolioCategory;
+  categories: PortfolioCategory[];
   alt: string;
 };
 
@@ -39,7 +42,7 @@ export const portfolioProjects: readonly PortfolioProject[] = [
   {
     id: "after-hours-glow",
     title: "After-hours glow",
-    category: "Skincare & Makeup",
+    categories: ["Skincare & Makeup"],
     kind: "video",
     source: afterHoursVideo.url,
     poster: afterHoursCover.url,
@@ -48,7 +51,7 @@ export const portfolioProjects: readonly PortfolioProject[] = [
   {
     id: "slow-sips",
     title: "Slow sips, soft light",
-    category: "Aesthetic Cafes & Skincare",
+    categories: ["Aesthetic Cafes", "Skincare & Makeup"],
     kind: "video",
     source: cafeVideo.url,
     poster: cafeCover.url,
@@ -57,7 +60,7 @@ export const portfolioProjects: readonly PortfolioProject[] = [
   {
     id: "garden-after-dark",
     title: "Garden-side after dark",
-    category: "Lux Lifestyle & Makeup",
+    categories: ["Lux Lifestyle & Travel", "Skincare & Makeup"],
     kind: "image",
     source: eveningPhoto.url,
     alt: "AJ in a softly lit evening garden with tropical leaves.",
@@ -65,7 +68,7 @@ export const portfolioProjects: readonly PortfolioProject[] = [
   {
     id: "warm-cafe-story",
     title: "A little cafe story",
-    category: "Aesthetic Cafes & Makeup",
+    categories: ["Aesthetic Cafes", "Skincare & Makeup"],
     kind: "image",
     source: cafePhoto.url,
     alt: "AJ posing in a warmly lit bar and cafe interior.",
@@ -73,10 +76,69 @@ export const portfolioProjects: readonly PortfolioProject[] = [
   {
     id: "jaipur-colour-story",
     title: "A Jaipur colour story",
-    category: "Lux Lifestyle & Travel",
+    categories: ["Lux Lifestyle & Travel"],
     kind: "image",
     source: jaipurArchPhoto.url,
     alt: "AJ in a light-blue look against a peach Jaipur facade with teal arches.",
+  },
+    {
+    id: "skin-glow",
+    title: "A little skin glow",
+    categories: ["Skincare & Makeup"],
+    kind: "image",
+    source: skinPhoto,
+    alt: "Beauty and skincare photograph.",
+  },
+  {
+    id: "cafe-skin-story",
+    title: "Cafe & skin moments",
+    categories: ["Aesthetic Cafes", "Skincare & Makeup"],
+    kind: "image",
+    source: cafeSkinPhoto,
+    alt: "Aesthetic cafe and beauty photograph.",
+  },
+  {
+    id: "skin-makeup-reel",
+    title: "Skin & makeup story",
+    categories: ["Skincare & Makeup"],
+    kind: "video",
+    source: skinMakeupVideo,
+    poster: skinPhoto,
+    alt: "Skincare and makeup video featuring AJ.",
+  },
+  {
+    id: "makeup-reel",
+    title: "The makeup edit",
+    categories: ["Skincare & Makeup"],
+    kind: "video",
+    source: makeupVideo,
+    poster: skinPhoto,
+    alt: "Makeup video featuring AJ.",
+  },
+  {
+    id: "travel-story",
+    title: "A little travel story",
+    categories: ["Lux Lifestyle"],
+    kind: "image",
+    source: travelPhoto,
+    alt: "Travel and lifestyle photograph.",
+  },
+  {
+    id: "skin-makeup-photo",
+    title: "Skin & makeup moments",
+    categories: ["Skincare & Makeup"],
+    kind: "image",
+    source: skinMakeupPhoto,
+    alt: "Skincare and makeup photograph.",
+  },
+  {
+    id: "makeup-skin-reel",
+    title: "Makeup & skin edit",
+    categories: ["Skincare & Makeup"],
+    kind: "video",
+    source: makeupSkinVideo,
+    poster: skinMakeupPhoto,
+    alt: "Makeup and skincare video featuring AJ.",
   },
 ];
 
@@ -85,7 +147,7 @@ export function filterPortfolio(
   filter: PortfolioFilter,
 ): PortfolioProject[] {
   if (filter === "All") return [...projects];
-  return projects.filter((project) => project.category === filter);
+  return projects.filter((project) => project.categories.includes(filter));
 }
 
 export const editHighlights = [
