@@ -10,6 +10,11 @@ import {
 import { ArrowDown, ArrowUpRight, Check, Clapperboard, Menu, Pause, Play, Sparkles, Sun, X } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 
+import hero2 from "@/assets/hero2.jpeg";
+import hero3 from "@/assets/hero3.jpeg";
+import hero4 from "@/assets/hero4.jpeg";
+import hero5 from "@/assets/hero5.jpg";
+
 import {
   collaborationPackages,
   contactEmail,
@@ -176,6 +181,26 @@ function SiteNavigation() {
 }
 
 function HeroSection() {
+  const [activeHeroSlide, setActiveHeroSlide] = useState(0);
+
+  const heroSlides = [
+    { src: heroPhotoUrl, alt: "AJ in Jaipur." },
+    { src: hero2, alt: "AJ — hero photograph 2." },
+    { src: hero3, alt: "AJ — hero photograph 3." },
+    { src: hero4, alt: "AJ — hero photograph 4." },
+    { src: hero5, alt: "AJ — hero photograph 5." },
+  ];
+
+  const nextHeroSlide = () => {
+    setActiveHeroSlide((current) => (current + 1) % heroSlides.length);
+  };
+
+  const prevHeroSlide = () => {
+    setActiveHeroSlide(
+      (current) => (current - 1 + heroSlides.length) % heroSlides.length
+    );
+  };
+
   return (
     <section className="hero-section" id="top" aria-labelledby="hero-title">
       <Reveal className="hero-copy">
@@ -230,17 +255,51 @@ function HeroSection() {
           whileHover={{ y: -8, scale: 1.025 }}
           transition={spring}
         >
-          <img
-            src={heroPhotoUrl}
-            alt="AJ in a light-blue look against a peach Jaipur facade with teal arches."
-            width={1440}
-            height={1920}
-            fetchPriority="high"
-          />
-          <div className="photo-caption">
-            <span>AJ · Jaipur, India</span>
-            <span>01 / 05</span>
-          </div>
+<img
+  src={heroSlides[activeHeroSlide].src}
+  alt={heroSlides[activeHeroSlide].alt}
+  width={1440}
+  height={1920}
+  fetchPriority={activeHeroSlide === 0 ? "high" : "auto"}
+  key={activeHeroSlide}
+/>
+
+<div className="photo-caption">
+  <span>AJ · Jaipur, India</span>
+  <span>
+    {String(activeHeroSlide + 1).padStart(2, "0")} / 05
+  </span>
+</div>
+
+<div className="hero-slider-controls">
+  <button
+    type="button"
+    onClick={prevHeroSlide}
+    aria-label="Previous image"
+  >
+    ←
+  </button>
+
+  <div className="hero-slider-dots">
+    {heroSlides.map((_, index) => (
+      <button
+        key={index}
+        type="button"
+        className={activeHeroSlide === index ? "active" : ""}
+        onClick={() => setActiveHeroSlide(index)}
+        aria-label={`Go to image ${index + 1}`}
+      />
+    ))}
+  </div>
+
+  <button
+    type="button"
+    onClick={nextHeroSlide}
+    aria-label="Next image"
+  >
+    →
+  </button>
+</div>
         </motion.div>
         <motion.span
           className="float-tag float-tag-one"
