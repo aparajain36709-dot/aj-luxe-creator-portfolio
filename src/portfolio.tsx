@@ -118,7 +118,7 @@ function SiteNavigation() {
     <div className="site-nav-wrap">
       <header className="site-nav">
         <a className="brand-mark" href="#top" aria-label="AJ.UGC home" data-cursor="OPEN">
-          AJ.UGC
+          AJ.
         </a>
         <nav className="nav-links" aria-label="Main navigation">
           {links.map((link) => (
@@ -216,7 +216,7 @@ function HeroSection() {
             whileTap={{ scale: 0.97 }}
             transition={spring}
           >
-            @aj49.ugc <ArrowUpRight size={14} />
+            @aparaj.ugc <ArrowUpRight size={14} />
           </motion.a>
         </div>
         <p className="hero-note">A creator’s eye for the little details</p>
@@ -556,7 +556,7 @@ export function PortfolioPage() {
           <span>AJ.UGC · Jaipur, India</span>
           <span>Made with a little extra feeling.</span>
           <a href={instagramUrl} target="_blank" rel="noreferrer" data-cursor="OPEN">
-            @aj49.ugc
+            @aparaj.ugc
           </a>
         </footer>
       </div>
