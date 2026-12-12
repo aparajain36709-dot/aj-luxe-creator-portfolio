@@ -14,9 +14,11 @@ import makeupVideo from "@/assets/makeup.mp4";
 import travelPhoto from "@/assets/travel.jpeg";
 import skinMakeupPhoto from "@/assets/skin and makeup.jpeg";
 import makeupSkinVideo from "@/assets/makeup and skin.mp4";
+
 import makeupSkinCover from "@/assets/makeup and skin cover.png";
-import makeupSkinCover from "@/assets/skinandmakeup cover.png";
-import makeupSkinCover from "@/assets/makeup cover.png";
+import skinandmakeupCover from "@/assets/skinandmakeup cover.png";
+import makeupCover from "@/assets/makeup cover.png";
+
 
 
 export const contactEmail = "aj49.ugc@gmail.com";
