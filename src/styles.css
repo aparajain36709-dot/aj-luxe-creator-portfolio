@@ -332,7 +332,7 @@ html {
 }
 
 .hero-eyebrow {
-  margin: 1.5rem 0 1rem;
+  margin: 3rem 0 1rem;
   color: color-mix(in oklab, var(--aj-olive) 72%, transparent);
 }
 
