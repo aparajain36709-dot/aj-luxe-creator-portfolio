@@ -427,6 +427,62 @@ html {
   transform: scale(1.08);
 }
 
+/* HERO IMAGE SLIDER */
+.hero-slider-controls {
+  position: absolute;
+  bottom: 4.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  width: max-content;
+}
+
+.hero-slider-controls > button {
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--aj-olive);
+  font-size: 1.1rem;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: all 0.25s ease;
+}
+
+.hero-slider-controls > button:hover {
+  background: var(--aj-olive);
+  color: white;
+}
+
+.hero-slider-dots {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.hero-slider-dots button {
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.65);
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.hero-slider-dots button.active {
+  width: 19px;
+  border-radius: 10px;
+  background: white;
+}
+
 .photo-caption {
   position: absolute;
   right: 1rem;
