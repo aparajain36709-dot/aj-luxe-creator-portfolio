@@ -1,4 +1,3 @@
-
 import {
   AnimatePresence,
   MotionConfig,
@@ -198,7 +197,9 @@ function SiteNavigation() {
         <motion.button
           className="nav-menu-toggle"
           type="button"
-          aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-label={
+            menuOpen ? "Close navigation menu" : "Open navigation menu"
+          }
           aria-expanded={menuOpen}
           onClick={() => setMenuOpen((open) => !open)}
           data-cursor="OPEN"
@@ -467,12 +468,12 @@ function MarqueeTicker() {
 function ProjectCard({
   project,
   index,
-  onExpand,
 }: {
   project: (typeof portfolioProjects)[number];
   index: number;
-  onExpand: () => void;
 }) {
+  const [expanded, setExpanded] = useState(false);
+
   return (
     <motion.article
       className="work-card"
@@ -483,49 +484,46 @@ function ProjectCard({
       data-cursor={project.kind === "video" ? "PLAY" : "VIEW"}
       data-cursor-tone="butter"
     >
-      <div className="media-frame">
+      <div
+        className={`media-frame ${expanded ? "media-frame-expanded" : ""}`}
+      >
         {project.kind === "video" ? (
-          <>
-            <video
-              src={project.source}
-              poster={project.poster}
-              controls
-              muted
-              playsInline
-              preload="none"
-              aria-label={project.alt}
-            />
-
-            <button
-              className="media-expand-button"
-              type="button"
-              onClick={onExpand}
-              aria-label={`Expand ${project.title}`}
-            >
-              Expand video ↗
-            </button>
-          </>
+          <video
+            src={project.source}
+            poster={project.poster}
+            controls
+            muted
+            playsInline
+            preload="none"
+            aria-label={project.alt}
+          />
         ) : (
-          <>
-            <button
-              className="media-expand-trigger"
-              type="button"
-              onClick={onExpand}
-              aria-label={`Expand image: ${project.title}`}
-            >
-              <img
-                src={project.source}
-                alt={project.alt}
-                width={1080}
-                height={1920}
-                loading="lazy"
-                decoding="async"
-              />
-              <span className="media-expand-hint">View image ↗</span>
-            </button>
-
-            <span className="still-label">Visual note</span>
-          </>
+          <button
+            className="media-expand-trigger"
+            type="button"
+            onClick={() => setExpanded((current) => !current)}
+            aria-label={
+              expanded
+                ? `Restore image: ${project.title}`
+                : `Slightly enlarge image: ${project.title}`
+            }
+            aria-pressed={expanded}
+          >
+            <motion.img
+              src={project.source}
+              alt={project.alt}
+              width={1080}
+              height={1920}
+              loading="lazy"
+              decoding="async"
+              draggable={false}
+              animate={{ scale: expanded ? 1.045 : 1 }}
+              transition={{
+                duration: 0.45,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+            />
+          </button>
         )}
       </div>
 
@@ -541,54 +539,8 @@ function ProjectCard({
 
 function WorkSection() {
   const [filter, setFilter] = useState<PortfolioFilter>("All");
-  const [activeProjectIndex, setActiveProjectIndex] = useState<number | null>(
-    null
-  );
 
   const filteredProjects = filterPortfolio(portfolioProjects, filter);
-
-  const activeProject =
-    activeProjectIndex !== null
-      ? filteredProjects[activeProjectIndex]
-      : null;
-
-  const closeViewer = () => setActiveProjectIndex(null);
-
-  const showPrevious = () => {
-    setActiveProjectIndex((current) =>
-      current === null
-        ? null
-        : (current - 1 + filteredProjects.length) % filteredProjects.length
-    );
-  };
-
-  const showNext = () => {
-    setActiveProjectIndex((current) =>
-      current === null
-        ? null
-        : (current + 1) % filteredProjects.length
-    );
-  };
-
-  useEffect(() => {
-    if (activeProjectIndex === null) return;
-
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") closeViewer();
-      if (event.key === "ArrowLeft") showPrevious();
-      if (event.key === "ArrowRight") showNext();
-    };
-
-    window.addEventListener("keydown", handleKeyDown);
-
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      window.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [activeProjectIndex, filteredProjects.length]);
 
   return (
     <section
@@ -626,10 +578,7 @@ function WorkSection() {
             type="button"
             data-active={filter === item}
             aria-pressed={filter === item}
-            onClick={() => {
-              setFilter(item);
-              setActiveProjectIndex(null);
-            }}
+            onClick={() => setFilter(item)}
             data-cursor="VIEW"
             data-cursor-tone="butter"
             whileTap={{ scale: 0.96 }}
@@ -654,90 +603,10 @@ function WorkSection() {
               key={project.id}
               project={project}
               index={index}
-              onExpand={() => setActiveProjectIndex(index)}
             />
           ))}
         </AnimatePresence>
       </motion.div>
-
-      <AnimatePresence>
-        {activeProject && (
-          <motion.div
-            className="media-viewer-backdrop"
-            role="presentation"
-            onClick={closeViewer}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-          >
-            <motion.div
-              className="media-viewer"
-              role="dialog"
-              aria-modal="true"
-              aria-label={`${activeProject.title} expanded media`}
-              onClick={(event) => event.stopPropagation()}
-              initial={{ opacity: 0, scale: 0.96, y: 12 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.96, y: 12 }}
-              transition={spring}
-            >
-              <button
-                className="media-viewer-close"
-                type="button"
-                onClick={closeViewer}
-                aria-label="Close expanded media"
-              >
-                <X size={22} />
-              </button>
-
-              <button
-                className="media-viewer-nav media-viewer-prev"
-                type="button"
-                onClick={showPrevious}
-                aria-label="Previous project"
-              >
-                ←
-              </button>
-
-              <div className="media-viewer-content">
-                {activeProject.kind === "video" ? (
-                  <video
-                    key={activeProject.id}
-                    src={activeProject.source}
-                    poster={activeProject.poster}
-                    controls
-                    autoPlay
-                    muted
-                    playsInline
-                    preload="auto"
-                    aria-label={activeProject.alt}
-                  />
-                ) : (
-                  <img
-                    key={activeProject.id}
-                    src={activeProject.source}
-                    alt={activeProject.alt}
-                    decoding="async"
-                  />
-                )}
-
-                <p className="media-viewer-title">
-                  {activeProject.title}
-                </p>
-              </div>
-
-              <button
-                className="media-viewer-nav media-viewer-next"
-                type="button"
-                onClick={showNext}
-                aria-label="Next project"
-              >
-                →
-              </button>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </section>
   );
 }
