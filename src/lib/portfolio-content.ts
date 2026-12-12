@@ -5,6 +5,10 @@ import cafeVideo from "@/assets/aj-cafe-visit.mp4.asset.json";
 import cafePhoto from "@/assets/aj-cafe-lifestyle.jpeg.asset.json";
 import eveningPhoto from "@/assets/aj-evening-lifestyle.jpeg.asset.json";
 import jaipurArchPhoto from "@/assets/aj-jaipur-arch.jpeg.asset.json";
+import skinPhoto from "@/assets/skin1.jpeg";
+import cafeSkinPhoto from "@/assets/cafe and skin.jpeg";
+import skinMakeupVideo from "@/assets/skinandmakeup.mp4";
+import makeupVideo from "@/assets/makeup.mp4";
 
 export const contactEmail = "aj49.ugc@gmail.com";
 export const instagramUrl = "https://www.instagram.com/aparaj.ugc?cnvx=MWExYXA0ZGMwaHd3Zg==";
@@ -44,7 +48,7 @@ export const portfolioProjects: readonly PortfolioProject[] = [
   {
     id: "slow-sips",
     title: "Slow sips, soft light",
-    category: "Aesthetic Cafes",
+    category: "Aesthetic Cafes & Skincare",
     kind: "video",
     source: cafeVideo.url,
     poster: cafeCover.url,
@@ -53,7 +57,7 @@ export const portfolioProjects: readonly PortfolioProject[] = [
   {
     id: "garden-after-dark",
     title: "Garden-side after dark",
-    category: "Lux Lifestyle",
+    category: "Lux Lifestyle & Makeup",
     kind: "image",
     source: eveningPhoto.url,
     alt: "AJ in a softly lit evening garden with tropical leaves.",
@@ -61,7 +65,7 @@ export const portfolioProjects: readonly PortfolioProject[] = [
   {
     id: "warm-cafe-story",
     title: "A little cafe story",
-    category: "Aesthetic Cafes",
+    category: "Aesthetic Cafes & Makeup",
     kind: "image",
     source: cafePhoto.url,
     alt: "AJ posing in a warmly lit bar and cafe interior.",
@@ -69,7 +73,7 @@ export const portfolioProjects: readonly PortfolioProject[] = [
   {
     id: "jaipur-colour-story",
     title: "A Jaipur colour story",
-    category: "Lux Lifestyle",
+    category: "Lux Lifestyle & Travel",
     kind: "image",
     source: jaipurArchPhoto.url,
     alt: "AJ in a light-blue look against a peach Jaipur facade with teal arches.",
