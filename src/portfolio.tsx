@@ -404,7 +404,7 @@ function ProjectCard({ project, index }: { project: (typeof portfolioProjects)[n
       </div>
       <div className="project-meta">
         <h3 className="project-title">{project.title}</h3>
-        <span className="project-label">{project.category}</span>
+        <span className="project-label">{project.categories.join(" · ")}</span>
       </div>
     </motion.article>
   );
