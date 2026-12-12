@@ -110,18 +110,15 @@ export const collaborationPackages = [
     number: "01",
     title: "Single Reel Concept",
     description: "One thoughtful, scroll-stopping vertical concept for your brand.",
-    rate: "[Add Rate]",
   },
   {
     number: "02",
     title: "3-Video Brand Bundle",
     description: "Three short-form videos with a cohesive visual point of view.",
-    rate: "[Add Rate]",
   },
   {
     number: "03",
     title: "Cafe & Hospitality Visit",
     description: "An editorial visit capturing the atmosphere, details, and experience.",
-    rate: "[Add Rate]",
   },
 ] as const;
