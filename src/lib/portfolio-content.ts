@@ -118,7 +118,7 @@ export const portfolioProjects: readonly PortfolioProject[] = [
   {
     id: "travel-story",
     title: "A little travel story",
-    categories: ["Lux Lifestyle"],
+    categories: ["Lux Lifestyle & Travel"],
     kind: "image",
     source: travelPhoto,
     alt: "Travel and lifestyle photograph.",
