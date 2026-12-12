@@ -213,7 +213,7 @@ function HeroSection() {
         >
           <span aria-hidden="true">📍</span> Jaipur · Open for Brand & Cafe Collabs
         </motion.div>
-        <br> </br><p className="eyebrow hero-eyebrow">Beauty · Cafe culture · Luxury living</p>
+        <p className="eyebrow hero-eyebrow">Beauty · Cafe culture · Luxury living</p>
         <h1 className="hero-title" id="hero-title">
           Romanticizing chic cafes, <em>luxury living & dewy skin.</em>
         </h1>
