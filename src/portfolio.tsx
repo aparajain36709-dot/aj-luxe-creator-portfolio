@@ -111,7 +111,7 @@ function SiteNavigation() {
   const links = [
     { label: "Work", href: "#work" },
     { label: "The Edit", href: "#edit" },
-    { label: "Packages", href: "#packages" },
+    { label: "Collaborate", href: "#packages" },
   ];
 
   return (
@@ -462,12 +462,14 @@ function PackagesSection() {
       <Reveal>
         <div className="section-heading-row">
           <div>
-            <p className="section-kicker">Pick your kind of magic</p>
+            <p className="section-kicker">Let's Collaborate</p>
             <h2 className="section-title" id="packages-title">
-              Let’s make something lovely.
+              Let's Create Something Together.
             </h2>
           </div>
-          <p className="section-intro">A few easy ways to start creating together.</p>
+          <p className="section-intro">- 
+            Open to thoughtful barter collaborations with beauty, skincare, lifestyle and hospitality brands.
+          </p>
         </div>
       </Reveal>
       <div className="package-grid">
@@ -481,15 +483,11 @@ function PackagesSection() {
             transition={spring}
           >
             <div className="package-card-top">
-              <span className="package-index">Package {item.number}</span>
+              <span className="package-index">Collaboration {item.number}</span>
               <ArrowUpRight size={17} aria-hidden="true" />
             </div>
             <h3 className="package-title">{item.title}</h3>
             <p className="package-description">{item.description}</p>
-            <div className="package-rate">
-              <strong>{item.rate}</strong>
-              <span>Investment</span>
-            </div>
           </motion.article>
         ))}
       </div>
