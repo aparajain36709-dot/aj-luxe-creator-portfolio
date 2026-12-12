@@ -16,6 +16,8 @@ import skinMakeupPhoto from "@/assets/skin and makeup.jpeg";
 import makeupSkinVideo from "@/assets/makeup and skin.mp4";
 import makeupSkinCover from "@/assets/makeup and skin cover.png";
 import makeupSkinCover from "@/assets/skinandmakeup cover.png";
+import makeupSkinCover from "@/assets/makeup cover.png";
+
 
 export const contactEmail = "aj49.ugc@gmail.com";
 export const instagramUrl = "https://www.instagram.com/aparaj.ugc?cnvx=MWExYXA0ZGMwaHd3Zg==";
@@ -116,7 +118,7 @@ export const portfolioProjects: readonly PortfolioProject[] = [
     categories: ["Skincare & Makeup"],
     kind: "video",
     source: makeupVideo,
-    poster: cafeCover.url,
+    poster: makeupCover,
     alt: "Makeup video featuring AJ.",
   },
   {
