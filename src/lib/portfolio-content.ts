@@ -18,6 +18,10 @@ import makeupSkinVideo from "@/assets/makeup and skin.mp4";
 import makeupSkinCover from "@/assets/makeup and skin cover.png";
 import skinandmakeupCover from "@/assets/skinandmakeup cover.png";
 import makeupCover from "@/assets/makeup cover.png";
+import hero2 from "@/assets/hero2.jpeg";
+import hero3 from "@/assets/hero3.jpeg";
+import hero4 from "@/assets/hero4.jpeg";
+import hero5 from "@/assets/hero5.jpg";
 
 
 
@@ -148,6 +152,38 @@ export const portfolioProjects: readonly PortfolioProject[] = [
     poster: makeupSkinCover,
     alt: "Makeup and skincare video featuring AJ.",
   },
+  {
+  id: "hero-image-2",
+  title: "The beauty edit",
+  categories: ["Skincare & Makeup"],
+  kind: "image",
+  source: hero2,
+  alt: "Beauty and lifestyle portrait.",
+},
+{
+  id: "hero-image-3",
+  title: "The skincare story",
+  categories: ["Skincare & Makeup"],
+  kind: "image",
+  source: hero3,
+  alt: "Skincare and beauty portrait.",
+},
+{
+  id: "hero-image-4",
+  title: "Cafe moments",
+  categories: ["Aesthetic Cafes"],
+  kind: "image",
+  source: hero4,
+  alt: "Aesthetic cafe lifestyle portrait.",
+},
+{
+  id: "hero-image-5",
+  title: "The lifestyle edit",
+  categories: ["Lux Lifestyle & Travel"],
+  kind: "image",
+  source: hero5,
+  alt: "Luxury lifestyle portrait.",
+},
 ];
 
 export function filterPortfolio(
