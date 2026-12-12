@@ -7,7 +7,7 @@ import eveningPhoto from "@/assets/aj-evening-lifestyle.jpeg.asset.json";
 import jaipurArchPhoto from "@/assets/aj-jaipur-arch.jpeg.asset.json";
 
 export const contactEmail = "aj49.ugc@gmail.com";
-export const instagramUrl = "https://www.instagram.com/aj49.ugc/";
+export const instagramUrl = "https://www.instagram.com/aparaj.ugc?cnvx=MWExYXA0ZGMwaHd3Zg==";
 export const heroPhotoUrl = jaipurArchPhoto.url;
 
 export const portfolioFilters = [
