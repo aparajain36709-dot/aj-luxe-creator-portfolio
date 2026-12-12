@@ -1,3 +1,4 @@
+
 import afterHoursCover from "@/assets/aj-after-hours-cover.jpg.asset.json";
 import afterHoursVideo from "@/assets/aj-after-hours.mp4.asset.json";
 import cafeCover from "@/assets/aj-cafe-visit-cover.jpg.asset.json";
@@ -5,6 +6,7 @@ import cafeVideo from "@/assets/aj-cafe-visit.mp4.asset.json";
 import cafePhoto from "@/assets/aj-cafe-lifestyle.jpeg.asset.json";
 import eveningPhoto from "@/assets/aj-evening-lifestyle.jpeg.asset.json";
 import jaipurArchPhoto from "@/assets/aj-jaipur-arch.jpeg.asset.json";
+
 import skinPhoto from "@/assets/skin1.jpeg";
 import cafeSkinPhoto from "@/assets/cafe and skin.jpeg";
 import skinMakeupVideo from "@/assets/skinandmakeup.mp4";
@@ -81,7 +83,7 @@ export const portfolioProjects: readonly PortfolioProject[] = [
     source: jaipurArchPhoto.url,
     alt: "AJ in a light-blue look against a peach Jaipur facade with teal arches.",
   },
-    {
+  {
     id: "skin-glow",
     title: "A little skin glow",
     categories: ["Skincare & Makeup"],
@@ -103,7 +105,7 @@ export const portfolioProjects: readonly PortfolioProject[] = [
     categories: ["Skincare & Makeup"],
     kind: "video",
     source: skinMakeupVideo,
-    poster: skinPhoto,
+    poster: afterHoursCover.url,
     alt: "Skincare and makeup video featuring AJ.",
   },
   {
@@ -112,7 +114,7 @@ export const portfolioProjects: readonly PortfolioProject[] = [
     categories: ["Skincare & Makeup"],
     kind: "video",
     source: makeupVideo,
-    poster: skinPhoto,
+    poster: cafeCover.url,
     alt: "Makeup video featuring AJ.",
   },
   {
@@ -137,7 +139,7 @@ export const portfolioProjects: readonly PortfolioProject[] = [
     categories: ["Skincare & Makeup"],
     kind: "video",
     source: makeupSkinVideo,
-    poster: skinMakeupPhoto,
+    poster: afterHoursCover.url,
     alt: "Makeup and skincare video featuring AJ.",
   },
 ];
@@ -147,6 +149,7 @@ export function filterPortfolio(
   filter: PortfolioFilter,
 ): PortfolioProject[] {
   if (filter === "All") return [...projects];
+
   return projects.filter((project) => project.categories.includes(filter));
 }
 
