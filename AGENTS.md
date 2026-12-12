@@ -45,3 +45,6 @@ Common findings:
   handler.
 - Component defined inside a component: move it to module level.
 - File over 600 lines: move a component, hook or helper into its own file.
+
+## Portfolio content
+- Keep portfolio entries, package copy, and editable contact details in `src/lib/portfolio-content.ts`, separate from the page layout, so content edits stay straightforward.
