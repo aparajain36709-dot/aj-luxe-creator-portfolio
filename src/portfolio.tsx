@@ -204,16 +204,21 @@ function HeroSection() {
   return (
     <section className="hero-section" id="top" aria-labelledby="hero-title">
       <Reveal className="hero-copy">
-        <motion.div
-          className="location-sticker"
-          data-cursor="VIEW"
-          data-cursor-tone="butter"
-          whileHover={{ y: -5, rotate: -2, scale: 1.03 }}
-          transition={spring}
-        >
-          <span aria-hidden="true">📍</span> Jaipur · Open for Brand & Cafe Collabs
-        </motion.div>
-        <p className="eyebrow hero-eyebrow">Beauty · Cafe culture · Luxury living</p>
+        <div className="hero-intro">
+          <motion.div
+            className="location-sticker"
+            data-cursor="VIEW"
+            data-cursor-tone="butter"
+            whileHover={{ y: -5, rotate: -2, scale: 1.03 }}
+            transition={spring}
+          >
+            <span aria-hidden="true">📍</span> Jaipur · Open for Brand & Cafe Collabs
+          </motion.div>
+
+          <p className="eyebrow hero-eyebrow">
+            Beauty · Cafe culture · Luxury living
+          </p>
+        </div>
         <h1 className="hero-title" id="hero-title">
           Romanticizing chic cafes, <em>luxury living & dewy skin.</em>
         </h1>
