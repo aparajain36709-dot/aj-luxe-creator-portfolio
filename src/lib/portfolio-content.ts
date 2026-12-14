@@ -26,8 +26,38 @@ import hero5 from "@/assets/hero5.jpg";
 
 
 export const contactEmail = "aj49.ugc@gmail.com";
-export const instagramUrl = "https://www.instagram.com/aparaj.ugc?cnvx=MWExYXA0ZGMwaHd3Zg==";
+export const instagramHandle = "@j.aparaaaaa";
+export const instagramUrl = "https://www.instagram.com/j.aparaaaaa/";
 export const heroPhotoUrl = jaipurArchPhoto.url;
+
+export const creatorIntroduction = {
+  title: "New to UGC. Full of ideas.",
+  description:
+    "I’m AJ—a Jaipur creator drawn to dewy skin, charming cafe corners, and everyday luxury. I’m at the start of my UGC journey, bringing curiosity, care, and a fresh eye to every idea.",
+  ugcBasics:
+    "UGC (user-generated content) is short-form content a brand can share on its own social pages or campaigns. A huge following isn’t the point—the idea, the story, and the way it feels are what matter.",
+} as const;
+
+export const creatorStarterSteps = [
+  {
+    number: "01",
+    title: "Pick a little story",
+    description:
+      "We start with what you’re featuring, who it’s for, and the feeling you want people to remember.",
+  },
+  {
+    number: "02",
+    title: "Make the moment yours",
+    description:
+      "I shape a simple hook, capture the details, and bring a natural point of view to the idea.",
+  },
+  {
+    number: "03",
+    title: "Create, then share",
+    description:
+      "The result is thoughtful vertical content your brand can review and use on its channels.",
+  },
+] as const;
 
 export const portfolioFilters = [
   "All",

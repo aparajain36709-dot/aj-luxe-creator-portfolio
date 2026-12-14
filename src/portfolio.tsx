@@ -29,9 +29,12 @@ import hero5 from "@/assets/hero5.jpg";
 import {
   collaborationPackages,
   contactEmail,
+  creatorIntroduction,
+  creatorStarterSteps,
   editHighlights,
   filterPortfolio,
   heroPhotoUrl,
+  instagramHandle,
   instagramUrl,
   portfolioFilters,
   portfolioProjects,
@@ -159,6 +162,7 @@ function SiteNavigation() {
 
   const links = [
     { label: "Work", href: "#work" },
+    { label: "Start here", href: "#start" },
     { label: "The Edit", href: "#edit" },
     { label: "Collaborate", href: "#packages" },
   ];
@@ -322,7 +326,7 @@ function HeroSection() {
             whileTap={{ scale: 0.97 }}
             transition={spring}
           >
-            @aparaj.ugc <ArrowUpRight size={14} />
+            {instagramHandle} <ArrowUpRight size={14} />
           </motion.a>
         </div>
 
@@ -477,8 +481,12 @@ function ProjectCard({
   return (
     <motion.article
       className="work-card"
+      layout
       initial={{ opacity: 0, y: 18 }}
       whileInView={{ opacity: 1, y: 0 }}
+      whileHover={{ y: -8, scale: 1.025 }}
+      whileTap={{ scale: 0.985 }}
+      exit={{ opacity: 0, y: 12, scale: 0.96 }}
       viewport={{ once: true, amount: 0.08 }}
       transition={{ ...spring, delay: Math.min(index * 0.025, 0.15) }}
       data-cursor={project.kind === "video" ? "PLAY" : "VIEW"}
@@ -560,8 +568,8 @@ function WorkSection() {
           </div>
 
           <p className="section-intro">
-            A peek at the moods, details, and little moments I love bringing
-            to life for brands.
+            A peek at the moods, details, and sample stories I’m building my
+            creator journey around.
           </p>
         </div>
       </Reveal>
@@ -625,6 +633,75 @@ function HighlightIcon({
   }
 
   return <Clapperboard size={20} strokeWidth={1.6} />;
+}
+
+function CreatorJourneySection() {
+  return (
+    <section
+      className="creator-journey"
+      id="start"
+      aria-labelledby="creator-journey-title"
+    >
+      <Reveal>
+        <div className="section-heading-row">
+          <div>
+            <p className="section-kicker">A little hello from AJ</p>
+            <h2 className="section-title" id="creator-journey-title">
+              {creatorIntroduction.title}
+            </h2>
+          </div>
+          <p className="section-intro">{creatorIntroduction.description}</p>
+        </div>
+      </Reveal>
+
+      <Reveal className="journey-explainer-wrap">
+        <div className="journey-explainer">
+          <div className="journey-explainer-label">
+            <Sparkles size={17} aria-hidden="true" />
+            <span>UGC, in a nutshell</span>
+          </div>
+          <p>{creatorIntroduction.ugcBasics}</p>
+        </div>
+      </Reveal>
+
+      <div className="journey-steps" aria-label="A first UGC collaboration">
+        {creatorStarterSteps.map((step, index) => (
+          <motion.article
+            className="journey-step-card"
+            key={step.number}
+            data-cursor="VIEW"
+            data-cursor-tone={index === 1 ? "pink" : "butter"}
+            initial={{ opacity: 0, y: 22 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.16 }}
+            whileHover={{ y: -8, rotate: index === 1 ? 1 : -1, scale: 1.025 }}
+            whileTap={{ scale: 0.985 }}
+            transition={{ ...spring, delay: index * 0.07 }}
+          >
+            <div className="journey-step-top">
+              <span className="journey-step-number">{step.number}</span>
+              <span className="journey-step-spark" aria-hidden="true">
+                ✳
+              </span>
+            </div>
+            <h3>{step.title}</h3>
+            <p>{step.description}</p>
+          </motion.article>
+        ))}
+      </div>
+
+      <motion.a
+        className="journey-contact-link"
+        href="#contact"
+        data-cursor="OPEN"
+        whileHover={{ x: 5 }}
+        whileTap={{ scale: 0.98 }}
+        transition={spring}
+      >
+        Have a first idea? Let’s shape it together <ArrowUpRight size={16} />
+      </motion.a>
+    </section>
+  );
 }
 
 function EditSection() {
@@ -811,6 +888,7 @@ export function PortfolioPage() {
           <HeroSection />
           <MarqueeTicker />
           <WorkSection />
+          <CreatorJourneySection />
           <EditSection />
           <PackagesSection />
         </main>
@@ -824,7 +902,7 @@ export function PortfolioPage() {
             rel="noreferrer"
             data-cursor="OPEN"
           >
-            @aparaj.ugc
+            {instagramHandle}
           </a>
         </footer>
       </div>

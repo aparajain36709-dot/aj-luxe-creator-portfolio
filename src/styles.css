@@ -62,6 +62,8 @@
 
 :root {
   --radius: 0.9rem;
+  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-duration: 360ms;
   --aj-cream: oklch(0.9808 0.0119 79.79);
   --aj-olive: oklch(0.3893 0.0494 128.15);
   --aj-butter: oklch(0.9107 0.1287 98.85);
@@ -206,7 +208,8 @@ html {
   font-weight: 700;
   letter-spacing: 0.02em;
   text-decoration: none;
-  transition: color 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: color var(--motion-duration) var(--motion-ease),
+    transform var(--motion-duration) var(--motion-ease);
 }
 
 .nav-links a:hover,
@@ -230,9 +233,10 @@ html {
   line-height: 1;
   text-decoration: none;
   transition:
-    color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    color var(--motion-duration) var(--motion-ease),
+    background-color var(--motion-duration) var(--motion-ease),
+    box-shadow var(--motion-duration) var(--motion-ease),
+    transform var(--motion-duration) var(--motion-ease);
 }
 
 .nav-cta {
@@ -449,12 +453,15 @@ html {
   cursor: pointer;
   display: grid;
   place-items: center;
-  transition: all 0.25s ease;
+  transition: color var(--motion-duration) var(--motion-ease),
+    background-color var(--motion-duration) var(--motion-ease),
+    transform var(--motion-duration) var(--motion-ease);
 }
 
 .hero-slider-controls > button:hover {
   background: var(--aj-olive);
-  color: white;
+  color: var(--aj-cream);
+  transform: scale(1.08);
 }
 
 .hero-slider-dots {
@@ -471,7 +478,9 @@ html {
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.65);
   cursor: pointer;
-  transition: all 0.25s ease;
+  transition: width var(--motion-duration) var(--motion-ease),
+    background-color var(--motion-duration) var(--motion-ease),
+    transform var(--motion-duration) var(--motion-ease);
 }
 
 .hero-slider-dots button.active {
@@ -682,7 +691,8 @@ html {
   border-radius: 1.05rem;
   background: color-mix(in oklab, var(--aj-cream) 8%, var(--aj-olive));
   box-shadow: 5px 5px 0 transparent;
-  transition: box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: box-shadow var(--motion-duration) var(--motion-ease),
+    border-color var(--motion-duration) var(--motion-ease);
 }
 
 .work-card:hover,
@@ -793,7 +803,8 @@ html {
   border: 1.5px solid var(--aj-olive);
   border-radius: 1rem;
   box-shadow: 5px 5px 0 transparent;
-  transition: box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: box-shadow var(--motion-duration) var(--motion-ease),
+    background-color var(--motion-duration) var(--motion-ease);
 }
 
 .edit-card:nth-child(odd) {
@@ -853,6 +864,164 @@ html {
   color: color-mix(in oklab, var(--aj-olive) 82%, transparent);
   font-size: 0.82rem;
   line-height: 1.75;
+}
+
+/* A friendly first-collaboration guide for AJ's new creator journey. */
+
+.creator-journey {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(5rem, 9vw, 8rem) max(1.5rem, calc((100% - 1280px) / 2));
+  background: var(--aj-cream);
+}
+
+.creator-journey::after {
+  position: absolute;
+  top: 4.5rem;
+  right: max(2rem, calc((100% - 1230px) / 2));
+  width: 4.5rem;
+  aspect-ratio: 1;
+  border: 1.5px dashed var(--aj-olive);
+  border-radius: 50%;
+  content: "✳";
+  color: var(--aj-olive);
+  display: grid;
+  place-items: center;
+  font-size: 2rem;
+  animation: journey-spark 12s linear infinite;
+  pointer-events: none;
+}
+
+.creator-journey .section-title {
+  max-width: 9ch;
+}
+
+.journey-explainer {
+  display: grid;
+  grid-template-columns: minmax(150px, 0.32fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 1.2rem;
+  margin: 2.4rem 0 1.2rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1.5px solid var(--aj-olive);
+  border-radius: 1rem;
+  background: var(--aj-olive);
+  box-shadow: 7px 7px 0 var(--aj-butter);
+  color: var(--aj-cream);
+}
+
+.journey-explainer-label {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--aj-butter);
+  font-size: 0.69rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.journey-explainer p {
+  max-width: 70ch;
+  margin: 0;
+  color: color-mix(in oklab, var(--aj-cream) 88%, transparent);
+  font-size: 0.86rem;
+  line-height: 1.75;
+}
+
+.journey-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.journey-step-card {
+  min-height: 15rem;
+  padding: clamp(1.25rem, 2.7vw, 2rem);
+  border: 1.5px solid var(--aj-olive);
+  border-radius: 1rem;
+  box-shadow: 5px 5px 0 transparent;
+  transition: box-shadow var(--motion-duration) var(--motion-ease);
+}
+
+.journey-step-card:nth-child(1) {
+  background: var(--aj-pink);
+}
+
+.journey-step-card:nth-child(2) {
+  background: var(--aj-butter);
+}
+
+.journey-step-card:nth-child(3) {
+  background: var(--aj-cream);
+}
+
+.journey-step-card:hover,
+.journey-step-card:focus-within {
+  box-shadow: 7px 7px 0 var(--aj-olive);
+}
+
+.journey-step-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.journey-step-number {
+  padding: 0.38rem 0.65rem;
+  border: 1px solid var(--aj-olive);
+  border-radius: 999px;
+  color: var(--aj-olive);
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+
+.journey-step-spark {
+  color: var(--aj-olive);
+  font-size: 1.7rem;
+  transition: transform var(--motion-duration) var(--motion-ease);
+}
+
+.journey-step-card:hover .journey-step-spark {
+  transform: rotate(45deg) scale(1.12);
+}
+
+.journey-step-card h3 {
+  margin: 2.4rem 0 0.7rem;
+  color: var(--aj-olive);
+  font-family: var(--font-editorial);
+  font-size: clamp(1.55rem, 2.4vw, 2.15rem);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 1.06;
+}
+
+.journey-step-card p {
+  max-width: 35ch;
+  margin: 0;
+  color: color-mix(in oklab, var(--aj-olive) 82%, transparent);
+  font-size: 0.8rem;
+  line-height: 1.7;
+}
+
+.journey-contact-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: 1.7rem;
+  color: var(--aj-olive);
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-decoration-color: var(--aj-pink);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3rem;
+}
+
+@keyframes journey-spark {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 /* PACKAGES */
@@ -1163,9 +1332,36 @@ html.has-custom-cursor *:not(input):not(textarea):not(video) {
   }
 
   .work-section,
+  .creator-journey,
   .edit-section,
   .packages-section {
     padding: 4.7rem 1rem;
+  }
+
+  .creator-journey::after {
+    top: 3rem;
+    right: 1rem;
+    width: 3rem;
+    font-size: 1.4rem;
+  }
+
+  .journey-explainer {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+    margin-top: 1.8rem;
+  }
+
+  .journey-steps {
+    grid-template-columns: 1fr;
+    gap: 0.8rem;
+  }
+
+  .journey-step-card {
+    min-height: 13.5rem;
+  }
+
+  .journey-step-card h3 {
+    margin-top: 1.7rem;
   }
 
   .section-heading-row {
@@ -1295,5 +1491,9 @@ html.has-custom-cursor *:not(input):not(textarea):not(video) {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .creator-journey::after {
+    animation: none;
   }
 }
